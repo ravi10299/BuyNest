@@ -1,0 +1,87 @@
+<div class="seller-product-list">
+  <!-- HEADER -->
+  <div class="table-header">
+    <h1>Seller Product List</h1>
+
+    <button class="add-product-btn" routerLink="/seller-add-product">
+      <i class="fa-solid fa-plus"></i>
+
+      Add Product
+    </button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+
+          <th>Image</th>
+
+          <th>Name</th>
+
+          <th>Category</th>
+
+          <th>Price</th>
+
+          <th>Description</th>
+
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of productList | async; let i = index">
+          <!-- INDEX -->
+          <td>
+            {{ i + 1 }}
+          </td>
+
+          <!-- IMAGE -->
+          <td>
+            <img [src]="item.imageUrl" alt="{{ item.name }}" class="product-image" />
+          </td>
+
+          <!-- NAME -->
+          <td>
+            {{ item.name }}
+          </td>
+
+          <!-- CATEGORY -->
+          <td>
+            <span class="category-badge">
+              {{ item.category }}
+            </span>
+          </td>
+
+          <!-- PRICE -->
+          <td class="price">₹ {{ item.price }}</td>
+
+          <!-- DESCRIPTION -->
+          <td class="description">
+            {{ item.description }}
+          </td>
+
+          <!-- ACTION BUTTONS -->
+          <td>
+            <div class="action-buttons">
+              <!-- EDIT -->
+              <button class="edit-btn" [routerLink]="['/seller-update-product', item.id]">
+                <i class="fa-solid fa-pen-to-square"></i>
+
+                Edit
+              </button>
+
+              <!-- DELETE -->
+              <button type="button" class="delete-btn" (click)="deleteProduct(item.id)">
+                <i class="fa-solid fa-trash"></i>
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

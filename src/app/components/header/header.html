@@ -1,0 +1,45 @@
+<nav class="nav">
+  <h1 class="logo"><i class="fa-solid fa-cart-shopping"></i><a routerLink="/home">E-Comm</a></h1>
+
+  <div *ngIf="menuType === 'default'" class="nav-search">
+    <input
+      type="text"
+      #searchBox
+      (input)="searchProduct(searchBox.value)"
+      placeholder="Search products..."
+    />
+
+    <button (click)="searchProduct(searchBox.value)">Search</button>
+
+    <!-- Suggestions -->
+    <ul class="suggested-search" *ngIf="showSuggestions && filteredProducts.length">
+      <li *ngFor="let item of filteredProducts | slice: 0 : 5" (click)="selectProduct(item.name)">
+        {{ item.name }}
+      </li>
+    </ul>
+  </div>
+
+  @if (menuType === 'default') {
+    <ul class="nav-links">
+      <li><a routerLink="/seller-auth">Seller</a></li>
+      <li><a routerLink="/home">Home</a></li>
+      <li><a routerLink="/user-auth">Login</a></li>
+      <li>
+        <a routerLink="cards" class="cart"><i class="fa-solid fa-cart-plus"></i>Cart (0)</a>
+      </li>
+    </ul>
+  } @else {
+    <ul class="nav-links">
+      <!-- <li><a href="/seller-auth"></a></li> -->
+      <li><a routerLink="/seller-add-product">add product</a></li>
+      <li><a routerLink="/seller-product-list">product-list</a></li>
+      <li><a (click)="logout()" class="cart">LogOut</a></li>
+      <li>
+        <a routerLink="/cards" class="cart"><i class="fa-solid fa-cart-plus"></i>Cart (0)</a>
+      </li>
+      <li>
+        <p><i class="fa-solid fa-user"></i>{{ loginUserName }}</p>
+      </li>
+    </ul>
+  }
+</nav>

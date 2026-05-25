@@ -1,0 +1,165 @@
+{
+  "seller": [
+    {
+      "name": "ravi",
+      "email": "ravi@gmail.com",
+      "password": "12345678",
+      "id": "G6l-ppDsj7E"
+    },
+    {
+      "name": "prachi",
+      "email": "prachi@gmail.com",
+      "password": "12345678",
+      "id": "RlPlKt6a1V0"
+    },
+    {
+      "name": "wageesha",
+      "email": "wageesha@gmail.com",
+      "password": "asdfghjkl",
+      "id": "wMfazGNwbYg"
+    },
+    {
+      "name": "virat",
+      "email": "virat@gmail.com",
+      "password": "qwertyuiop",
+      "id": "3AWsN6KYStM"
+    },
+    {
+      "name": "sania",
+      "email": "sania@gmail.com",
+      "password": "zxcvbnm",
+      "id": "iHNfjfjSga0"
+    },
+    {
+      "name": "prachi",
+      "email": "prachi@gmail.com",
+      "password": "zxcvbnm",
+      "id": "g4U2IIQdlgk"
+    },
+    {
+      "name": "divya singh",
+      "email": "divya@gmail.com",
+      "password": "zxcvbnm",
+      "id": "dsAFIRIIwg0"
+    },
+    {
+      "name": "wageesha",
+      "email": "wageesha@gmail.com",
+      "password": "asdfghjkl",
+      "id": "KIhwoTxLxGo"
+    },
+    {
+      "name": "sania",
+      "email": "sania@gmail.com",
+      "password": "zxcvbnm",
+      "id": "WYDKFwc2pY8"
+    },
+    {
+      "name": "prachi",
+      "email": "prachi@gmail.com",
+      "password": "zxcvbnm",
+      "id": "wtgS_1EUWU8"
+    },
+    {
+      "name": "prachi",
+      "email": "prachi@gmail.com",
+      "password": "zxcvbm",
+      "id": "pgvfY9S009I"
+    },
+    {
+      "name": "shruti",
+      "email": "shruti@gmail.com",
+      "password": "zxcvbnnm",
+      "id": "wcqUtzIqSW8"
+    },
+    {
+      "name": "rani",
+      "email": "rani",
+      "password": "asdfghjkll",
+      "id": "h__Vkh9nGV4"
+    },
+    {
+      "name": "dhoni",
+      "email": "dhoni@gmail.com",
+      "password": "zxcvbnmm",
+      "id": "kB_XbcHFveE"
+    }
+  ],
+  "users": [
+    {
+      "name": "wst",
+      "email": "wst@gmail.com",
+      "password": "zxcvbnm",
+      "id": "ipfvJJM3jX0"
+    },
+    {
+      "name": "ravi",
+      "email": "ravi@gmail.com",
+      "password": "asdfghjkl",
+      "id": "pPZFSbfqp2c"
+    },
+    {
+      "name": "iuytut",
+      "email": "itutut",
+      "password": "iyrtyrtu",
+      "id": "xQCYFPG4GQo"
+    },
+    {
+      "name": "iuytut",
+      "email": "itutut",
+      "password": "iyrtyrtu",
+      "id": "jRKWEn_qILY"
+    }
+  ],
+  "products": [
+    {
+      "name": "microsoft",
+      "price": 59000,
+      "category": "leptop",
+      "description": "best leptop for Profesional ",
+      "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR-AcELYQnTueIw5GMhxQYG3xdNjLQjZZJVw&s",
+      "id": "gIc9OuOZrFI"
+    },
+    {
+      "name": "Cestovní notebooky Microsoft",
+      "price": 560000,
+      "category": "laptop ",
+      "description": "best for gaming ",
+      "imageUrl": "https://cdn.myshoptet.com/usr/www.incomputer.cz/user/shop/detail/112237__microsoft-surface-laptop-go-3-jpg.jpg?69c2b40c",
+      "id": "Uk9IEDk2AbI"
+    },
+    {
+      "name": "Samsung Galaxy Book4 Metal Intel Core i5 13th Gen",
+      "price": 55251,
+      "category": "teptops",
+      "description": "Samsung Galaxy Book4 Metal Intel Core i5 13th Gen",
+      "imageUrl": "https://rukminim2.flixcart.com/image/1366/1366/xif0q/computer/k/t/y/-original-imahg53xspmfrsdd.jpeg?q=90",
+      "id": "iUQm0XnZik4"
+    },
+    {
+      "name": "samsung galaxy s25 fe",
+      "price": 55000,
+      "category": "mobile",
+      "description": "beat flagship phone upder 60k",
+      "imageUrl": "https://rukminim2.flixcart.com/image/290/290/xif0q/mobile/c/r/4/-original-imahfrffzzpw32hd.jpeg?q=80",
+      "id": "T9mVLaK_3oE"
+    },
+    {
+      "name": "xaiom 12 pro",
+      "price": 420000,
+      "category": "mobile",
+      "description": "best camara ",
+      "imageUrl": "https://rukminim1.flixcart.com/image/290/290/xif0q/mobile/7/y/u/-original-imagqmtfu8gt62yv.jpeg?q=80",
+      "id": "lHCUZlsLE6I"
+    },
+    {
+      "name": "induction",
+      "price": 2400,
+      "category": "electronic ",
+      "description": "power seving",
+      "imageUrl": "https://rukminim1.flixcart.com/image/290/290/xif0q/induction-cook-top/1/x/c/-original-imaheyg2e7b4pmjf.jpeg?q=80",
+      "id": "V7XKKPyEd0M"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

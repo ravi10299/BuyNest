@@ -1,0 +1,76 @@
+<div class="add-product" *ngIf="loadProduct">
+  <h1>Update Product</h1>
+
+  <form
+    class="product-form"
+    #updateProductForm="ngForm"
+    (ngSubmit)="updateProduct(updateProductForm.value)"
+  >
+    <input
+      type="text"
+      class="form-input"
+      placeholder="Product Name"
+      name="name"
+      required
+      [(ngModel)]="productData.name"
+      #name="ngModel"
+    />
+    <span style="color: red" *ngIf="name.invalid && name.touched"> product name is required</span>
+
+    <input
+      type="number"
+      class="form-input"
+      placeholder="Price"
+      name="price"
+      required
+      [(ngModel)]="productData.price"
+      #price="ngModel"
+    />
+    <span style="color: red" *ngIf="price.invalid && name.touched"> product price is required</span>
+
+    <input
+      type="text"
+      class="form-input"
+      placeholder="Category"
+      name="category"
+      required
+      [(ngModel)]="productData.category"
+      #category="ngModel"
+    />
+    <span style="color: red" *ngIf="category.invalid && name.touched">
+      product category is required</span
+    >
+
+    <textarea
+      class="form-input"
+      placeholder="Description"
+      name="description"
+      required
+      [(ngModel)]="productData.description"
+      #description="ngModel"
+    ></textarea>
+    <span style="color: red" *ngIf="description.invalid && name.touched">
+      product description is required</span
+    >
+
+    <input
+      type="text"
+      class="form-input"
+      placeholder="Image URL"
+      name="imageUrl"
+      required
+      [(ngModel)]="productData.imageUrl"
+      #imageUrl="ngModel"
+    />
+    <span style="color: red" *ngIf="imageUrl.invalid && name.touched">
+      product imageUrl is required</span
+    >
+
+    <button
+      class="form-button"
+      [disabled]="updateProductForm.invalid || updateProductForm.pristine"
+    >
+      Update Product
+    </button>
+  </form>
+</div>

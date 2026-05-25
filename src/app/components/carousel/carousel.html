@@ -1,0 +1,27 @@
+<div class="carousel">
+  <!-- Slides -->
+  <div class="slides" [style.transform]="'translateX(-' + currentIndex * 100 + '%)'">
+    <div class="slide" *ngFor="let item of products">
+      <img [src]="item.imageUrl" [alt]="item.name" />
+
+      <div class="overlay">
+        <h1 class="product-title" [routerLink]="['/product-details', item.id]">
+          {{ item.name }}
+        </h1>
+
+        <p>{{ item.description }}</p>
+        <p>{{ item.price | currency: 'INR' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <button class="btn prev" (click)="prevSlide()">&#10094;</button>
+
+  <button class="btn next" (click)="nextSlide()">&#10095;</button>
+
+  <!-- Dots -->
+  <div class="dots">
+    <span *ngFor="let item of products; let i = index" [class.active]="i === currentIndex"></span>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+<div class="add-product">
+  <h1>Add Product</h1>
+  <p>{{ addProductMessage }}</p>
+
+  <form #AddProduct="ngForm" class="product-form" (ngSubmit)="addProduct(AddProduct)">
+    <input
+      type="text"
+      class="form-input"
+      placeholder="Product Name"
+      name="name"
+      ngModel
+      required
+      #name="ngModel"
+    />
+    <span style="color: red" *ngIf="name.invalid && name.touched"> product name is required</span>
+
+    <input
+      type="number"
+      class="form-input"
+      placeholder="Price"
+      name="price"
+      ngModel
+      required
+      #price="ngModel"
+    />
+    <span style="color: red" *ngIf="price.invalid && name.touched">price is required</span>
+    <input
+      type="text"
+      class="form-input"
+      placeholder="Category"
+      name="category"
+      ngModel
+      required
+      #category="ngModel"
+    />
+    <span style="color: red" *ngIf="category.invalid && name.touched">cetegory is required</span>
+    <textarea
+      class="form-input"
+      placeholder="Description"
+      name="description"
+      ngModel
+      required
+      #description="ngModel"
+    ></textarea>
+    <span style="color: red" *ngIf="description.invalid && name.touched"
+      >description is required</span
+    >
+    <input
+      type="text"
+      class="form-input"
+      placeholder="Image URL"
+      name="imageUrl"
+      required
+      ngModel
+      #imageUrl="ngModel"
+    />
+    <span style="color: red" *ngIf="imageUrl.invalid && name.touched">image url is required</span>
+
+    <button class="form-button" [disabled]="AddProduct.invalid || AddProduct.pristine">
+      Add Product
+    </button>
+  </form>
+</div>

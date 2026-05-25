@@ -1,0 +1,53 @@
+<div class="product-details-page">
+  <div class="product-details-card">
+    <!-- LEFT IMAGE -->
+    <div class="product-image-section">
+      <div class="main-image-box">
+        <img [src]="productData?.imageUrl" alt="{{ productData?.name }}" />
+      </div>
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="product-content-section">
+      <!-- CATEGORY -->
+      <span class="product-category">
+        {{ productData?.category }}
+      </span>
+
+      <!-- TITLE -->
+      <h1>
+        {{ productData?.name }}
+      </h1>
+
+      <!-- PRICE -->
+      <h2>₹ {{ productData?.price }}</h2>
+
+      <!-- DESCRIPTION -->
+      <p class="product-description">
+        {{ productData?.description }}
+      </p>
+
+      <!-- QUANTITY -->
+      <div class="quantity-section">
+        <button (click)="handleQuantity('min')">-</button>
+
+        <span>
+          {{ productQuantity }}
+        </span>
+
+        <button (click)="handleQuantity('plus')">+</button>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="button-group">
+        <button class="cart-btn">
+          <i class="fa-solid fa-cart-shopping"></i>
+
+          Add To Cart
+        </button>
+
+        <button class="buy-btn">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>

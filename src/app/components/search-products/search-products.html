@@ -1,0 +1,45 @@
+<div class="product-page">
+  <!-- Header -->
+  <div class="header-section">
+    <h1>Search Our Premium Products</h1>
+    <p>Discover modern trending collections</p>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="product-grid">
+    <div class="product-card" *ngFor="let item of productList">
+      <!-- Product Image -->
+      <div class="image-box">
+        <img [src]="item.imageUrl" alt="{{ item.name }}" />
+
+        <!-- Hover Icons -->
+        <div class="hover-icons">
+          <button>❤</button>
+          <button [routerLink]="['/product-details', item.id]">👁</button>
+          <button>🛒</button>
+        </div>
+      </div>
+
+      <!-- Product Content -->
+      <div class="product-content">
+        <span class="category">
+          {{ item.category }}
+        </span>
+
+        <h2>
+          {{ item.name }}
+        </h2>
+
+        <p class="description">
+          {{ item.description }}
+        </p>
+
+        <div class="price-section">
+          <h3>₹ {{ item.price }}</h3>
+
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

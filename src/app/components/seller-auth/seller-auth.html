@@ -1,0 +1,87 @@
+<div class="seller-auth">
+  <!-- singUp -->
+  <div class="sign-up" *ngIf="!showFormLogin">
+    <h1>Seller Sign-up</h1>
+
+    <form #sellerSignUp="ngForm" (ngSubmit)="signUp(sellerSignUp)" class="commom-form">
+      <input
+        type="text"
+        class="form-input"
+        placeholder="enter name here"
+        name="name"
+        ngModel
+        required
+        #name="ngModel"
+      />
+      <span style="color: red" *ngIf="name.invalid && name.touched">Name is required</span>
+
+      <input
+        type="email"
+        class="form-input"
+        placeholder="enter email"
+        name="email"
+        ngModel
+        required
+        #email="ngModel"
+      />
+      <span style="color: red" *ngIf="email.invalid && email.touched">Valid email required</span>
+
+      <input
+        type="password"
+        class="form-input"
+        placeholder="enter password"
+        name="password"
+        ngModel
+        required
+        minlength="6"
+        #password="ngModel"
+      />
+      <span style="color: red" *ngIf="password.invalid && password.touched">
+        Min 6 characters required
+      </span>
+
+      <!--  Important -->
+      <button class="form-button" [disabled]="sellerSignUp.invalid || sellerSignUp.pristine">
+        Sign Up
+      </button>
+    </form>
+
+    <a class="goto" (click)="gotoLogin()">Already have account? Login</a>
+  </div>
+  <!-- login -->
+  <div class="sign-up" *ngIf="showFormLogin">
+    <h1>Seller login</h1>
+    <p class="error-p">{{ errorMessageLoginForm }}</p>
+    <form #sellerSignUp="ngForm" (ngSubmit)="logIn(sellerSignUp)" class="commom-form">
+      <input
+        type="text"
+        class="form-input"
+        placeholder="enter email"
+        name="email"
+        ngModel
+        required
+        required
+        #email="ngModel"
+      />
+      <span style="color: red" *ngIf="email.invalid && email.touched">Valid email required</span>
+      <input
+        type="text"
+        class="form-input"
+        placeholder="enter password"
+        name="password"
+        ngModel
+        required
+        minlength="6"
+        #password="ngModel"
+      />
+      <span style="color: red" *ngIf="password.invalid && password.touched">
+        Min 6 characters required
+      </span>
+
+      <button class="form-button" [disabled]="sellerSignUp.invalid || sellerSignUp.pristine">
+        login
+      </button>
+    </form>
+    <a class="goto" (click)="gotoSignUp()">Don't have account? Sign Up</a>
+  </div>
+</div>
