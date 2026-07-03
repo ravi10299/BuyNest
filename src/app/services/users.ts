@@ -9,7 +9,8 @@ import { Router } from '@angular/router';
   providedIn: 'root',
 })
 export class Users {
-  apiUrl = 'http://localhost:3000/users';
+  // apiUrl = 'http://localhost:3000/users';
+  apiUrl = 'https://buynest-t63k.onrender.com/users';
 
   invalidUserAuth = new EventEmitter<boolean>(false);
 

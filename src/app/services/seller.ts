@@ -9,7 +9,8 @@ import { Auth } from '../auth/auth';
   providedIn: 'root',
 })
 export class Seller {
-  apiurl = 'http://localhost:3000/users';
+  // apiurl = 'http://localhost:3000/users';
+  apiurl = 'https://buynest-t63k.onrender.com/seller';
   isSellerLoggedIn = new BehaviorSubject<boolean>(false);
   errorEvent = new BehaviorSubject<boolean>(false);
 

@@ -10,7 +10,8 @@ interface ProductResponse {
   providedIn: 'root',
 })
 export class Products {
-  apiUrl = 'http://localhost:3000/products';
+  // apiUrl = 'http://localhost:3000/products';
+  apiUrl = 'https://buynest-t63k.onrender.com/products';
 
   searchProductData = new BehaviorSubject<any[]>([]);
   cartData = new BehaviorSubject<number>(0);
