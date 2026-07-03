@@ -3,7 +3,7 @@
   <div class="sign-up" *ngIf="!showUserform">
     <h1>Users Sign-up</h1>
 
-    <form #userSignUp="ngForm" (ngSubmit)="singUpUser(userSignUp.value)" class="commom-form">
+    <form #userSignUp="ngForm" (ngSubmit)="singUpUser(userSignUp)" class="commom-form">
       <input
         type="text"
         class="form-input"

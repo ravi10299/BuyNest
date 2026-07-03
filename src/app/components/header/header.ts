@@ -37,6 +37,7 @@ export class Header {
           localStorage.getItem('users') &&
           (val?.url?.includes('seller-home') ||
             val?.url?.includes('seller-add-product') ||
+            val?.url?.includes('seller-product-list') ||
             val?.url?.includes('seller-update-product'))
         ) {
           const user = JSON.parse(localStorage.getItem('users')!);

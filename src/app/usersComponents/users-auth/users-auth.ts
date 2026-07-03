@@ -1,6 +1,6 @@
 import { NgIf } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { userData } from '../../interface';
 import { Users } from '../../services/users';
 
@@ -15,15 +15,18 @@ export class UsersAuth {
 
   constructor(private userService: Users) {}
 
-  singUpUser(users: userData) {
-    console.log(users);
-    this.userService.postUser(users).subscribe((result) => {
-      console.log(result);
-    });
+  singUpUser(form: NgForm): void {
+    console.log(form); // yaha value aa raha hai
+    if (form.invalid) {
+      return;
+    }
+    const client = form.value;
+    console.log(client); //undefibe kyu aa raha hai
+    this.userService.postUser(client);
   }
 
-  userLoggedIn(users: userData) {
-    console.log(users);
+  userLoggedIn(client: userData) {
+    console.log(client);
   }
 
   showUserSignUp() {
