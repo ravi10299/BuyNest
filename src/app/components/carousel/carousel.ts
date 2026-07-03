@@ -30,8 +30,9 @@ export class Carousel implements OnInit, OnDestroy {
   }
 
   loadProduct() {
-    this.privateService.getProductList().subscribe((data) => {
+    this.privateService.getProductLimit().subscribe((data) => {
       this.products = data;
+      console.log(data);
     });
   }
 

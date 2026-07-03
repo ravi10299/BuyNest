@@ -245,6 +245,30 @@
       "email": "shashi@gmail.com",
       "password": "zxcvbnm",
       "id": "1nNhZzDAlMw"
+    },
+    {
+      "name": "test2",
+      "email": "test2gmail.com",
+      "password": "asdfghjkl",
+      "id": "WcGCmXFBdbo"
+    },
+    {
+      "name": "test3",
+      "email": "test3@gmail.com",
+      "password": "qwertyuiop",
+      "id": "xLP_lVb3TVA"
+    },
+    {
+      "name": "test4",
+      "email": "test4@gmil.com",
+      "password": "asdfghjkl",
+      "id": "iA27vKyQvjY"
+    },
+    {
+      "name": "test5",
+      "email": "test5@gmail.com",
+      "password": "asdfghjkl",
+      "id": "2RIqKBdGlow"
     }
   ],
   "products": [
@@ -287,6 +311,38 @@
       "description": "power seving",
       "imageUrl": "https://rukminim1.flixcart.com/image/290/290/xif0q/induction-cook-top/1/x/c/-original-imaheyg2e7b4pmjf.jpeg?q=80",
       "id": "V7XKKPyEd0M"
+    },
+    {
+      "name": "ACTION ONTM-35 Men Slippers (White , 7)",
+      "price": 449,
+      "category": "slipper",
+      "description": "best slippers",
+      "imageUrl": "https://rukminim2.flixcart.com/image/1366/1366/xif0q/slipper-flip-flop/4/p/l/-original-imahmd3xghc6zw2k.jpeg?q=90",
+      "id": "9H2OFxIjWek"
+    },
+    {
+      "name": "Dumbbell 5 kg",
+      "price": 1499,
+      "category": "gym",
+      "description": "RAWFIT Set Of 5KGX2 High Quality Rubber Professional Bouncer Adjustable Dumbbell (5 kg)",
+      "imageUrl": "https://rukminim1.flixcart.com/image/196/180/xif0q/dumbbell/c/3/b/set-of-5kgx2-high-quality-rubber-professional-bouncer-rawfit-original-imah9k2u536ndqcc.jpeg?q=80",
+      "id": "L6_ZUL0zLFo"
+    },
+    {
+      "name": "boAt Aavante Bar 1550 Pro 160 W",
+      "price": 3799,
+      "category": "audio speakers ",
+      "description": "boAt Aavante Bar 1550 Pro 160 W Bluetooth Soundbar (Pebble Black, 2.1 Channel)",
+      "imageUrl": "https://rukminim1.flixcart.com/image/1366/1366/xif0q/speaker/t/h/s/-original-imahmymknhhfbckm.jpeg?q=90",
+      "id": "p1kFHx_2goA"
+    },
+    {
+      "name": "OPPO Reno16c 5G (Starry White, 128 GB) (8 GB RAM)",
+      "price": 45999,
+      "category": "mobile",
+      "description": "OPPO Reno16c 5G (Starry White, 128 GB) (8 GB RAM) best caramra phone",
+      "imageUrl": "https://rukminim1.flixcart.com/image/1366/1366/xif0q/mobile/u/o/u/-original-imahzx4mf3wv2ebp.jpeg?q=90",
+      "id": "avos1Wg2Jc8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

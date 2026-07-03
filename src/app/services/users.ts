@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { EventEmitter, Injectable } from '@angular/core';
 import { Login, userData } from '../interface';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -10,6 +10,8 @@ import { Router } from '@angular/router';
 })
 export class Users {
   apiUrl = 'http://localhost:3000/users';
+
+  invalidUserAuth = new EventEmitter<boolean>(false);
 
   constructor(
     private http: HttpClient,
@@ -31,11 +33,31 @@ export class Users {
       });
   }
 
-  userLogin(client: Login) {
-    console.log(client);
+  clientAuthReload() {
+    if (localStorage.getItem('client')) {
+      this.route.navigate(['/home']);
+    }
+  }
 
+  userLogin(client: Login) {
     const email = client.email.trim();
     const password = client.password.trim();
-    this.http.get<Login>(`${this.apiUrl}?email=${email}&password=${password}`);
+
+    this.http
+      .get<Login[]>(`${this.apiUrl}?email=${email}&password=${password}`, { observe: 'response' })
+      .subscribe((result) => {
+        console.log(result);
+
+        if (result.body && result.body.length) {
+          this.userAuth.login(result.body[0]);
+
+          console.log(result.body[0]);
+          this.invalidUserAuth.next(false);
+          this.route.navigate(['/home']);
+        } else {
+          console.log('Invalid email or password');
+          this.invalidUserAuth.next(true);
+        }
+      });
   }
 }

@@ -17,6 +17,7 @@ export interface ProductsData {
   description: string;
   category: string;
   imageUrl: string;
+  quantity: undefined | number;
 }
 
 export interface userData {

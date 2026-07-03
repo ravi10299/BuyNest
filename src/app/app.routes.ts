@@ -10,6 +10,8 @@ import { SellerUpdateProduct } from './components/seller-update-product/seller-u
 import { SearchProducts } from './components/search-products/search-products';
 import { ProductDeatils } from './components/product-deatils/product-deatils';
 import { UsersAuth } from './usersComponents/users-auth/users-auth';
+import { Carts } from './usersComponents/carts/carts';
+import { userAuthGuard } from './user-auth-guard';
 
 export const routes: Routes = [
   { path: 'home', component: Home },
@@ -35,6 +37,11 @@ export const routes: Routes = [
   {
     path: 'user-auth',
     component: UsersAuth,
+  },
+  {
+    path: 'user-cart',
+    component: Carts,
+    canActivate: [userAuthGuard],
   },
   { path: '', redirectTo: 'home', pathMatch: 'full' },
 ];

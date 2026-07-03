@@ -51,15 +51,14 @@
   <!-- login -->
   <div class="sign-up" *ngIf="showUserform">
     <h1>Seller login</h1>
-    <p class="error-p"></p>
-    <form class="commom-form" #userLogin="ngForm" (ngSubmit)="userLoggedIn(userLogin.value)">
+    <p class="error-p">{{ authErrorClient }}</p>
+    <form class="commom-form" #userLogin="ngForm" (ngSubmit)="userLoggedIn(userLogin)">
       <input
         type="text"
         class="form-input"
         placeholder="enter email"
         name="email"
         ngModel
-        required
         required
         #email="ngModel"
       />

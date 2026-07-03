@@ -18,6 +18,7 @@ export class SellerUpdateProduct {
     category: '',
     description: '',
     imageUrl: '',
+    quantity: 0,
   };
 
   loadProduct = false;

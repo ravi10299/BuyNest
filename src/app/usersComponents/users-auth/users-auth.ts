@@ -12,8 +12,13 @@ import { Users } from '../../services/users';
 })
 export class UsersAuth {
   showUserform: boolean = false;
+  authErrorClient = '';
 
   constructor(private userService: Users) {}
+
+  ngOnInit() {
+    this.userService.clientAuthReload();
+  }
 
   singUpUser(form: NgForm): void {
     console.log(form); // yaha value aa raha hai
@@ -25,8 +30,20 @@ export class UsersAuth {
     this.userService.postUser(client);
   }
 
-  userLoggedIn(client: userData) {
-    console.log(client);
+  userLoggedIn(form: NgForm) {
+    if (form.invalid) {
+      return;
+    }
+    console.log('user us already login :', form);
+    const clientLogin = form.value;
+    console.log(clientLogin);
+    this.userService.userLogin(clientLogin);
+    this.userService.invalidUserAuth.subscribe((result) => {
+      console.log(result);
+      if (result) {
+        this.authErrorClient = 'invalid user or password';
+      }
+    });
   }
 
   showUserSignUp() {

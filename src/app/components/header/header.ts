@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute, Route, Router, RouterLink } from '@angular/router';
 import { Auth } from '../../auth/auth';
 import { Products } from '../../services/products';
+import { UserAuth } from '../../auth/user-auth';
 
 @Component({
   selector: 'app-header',
@@ -19,11 +20,15 @@ export class Header {
 
   menuType: string = 'default';
   loginUserName: string | null = '';
+  loginClientName: string | null = '';
+
+  cartItems = 0;
   constructor(
     private router: Router,
 
     private auth: Auth,
     private productService: Products,
+    private userAuth: UserAuth,
   ) {}
 
   ngOnInit(): void {
@@ -45,6 +50,13 @@ export class Header {
           // console.log(this.loginUserName);
           // console.log('this is user seller area');
           this.menuType = 'users';
+        }
+        //client code here ....
+        else if (localStorage.getItem('client')) {
+          let clientStore = localStorage.getItem('client');
+          let clientData = clientStore && JSON.parse(clientStore);
+          this.loginClientName = clientData.name;
+          this.menuType = 'client';
         } else {
           // console.log('this is outsite of user seller area');
           this.menuType = 'default';
@@ -56,6 +68,12 @@ export class Header {
     this.productService.getProductList().subscribe((result) => {
       this.allProducts = result;
       this.filteredProducts = result;
+    });
+
+    // cart section code...
+    this.productService.cartItemCount();
+    this.productService.cartData.subscribe((result) => {
+      this.cartItems = result;
     });
   }
 
@@ -95,6 +113,12 @@ export class Header {
   logout() {
     // console.log('log out button was click');
     this.auth.logout();
+
     this.router.navigate(['/home']);
+  }
+
+  logoutClient() {
+    this.userAuth.logout();
+    this.router.navigate(['/user-auth']);
   }
 }
